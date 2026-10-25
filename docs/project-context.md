@@ -2067,7 +2067,7 @@ Employee first-name search, pagination, sorting, department-independent employee
 
 Department entity/repository/DTO/service/controller CRUD; `Employee.department` as `@ManyToOne` and inverse `Department.employees` as `@OneToMany`; nullable department for older employee rows; employee department assignment/removal and department filter; 404/409 handling; deletion blocked for departments with employees; service transaction on deletion; 21 tests passing at closure. Sprint 3 documentation is `docs/sprint-notes/sprint-3.md`.
 
-### Sprint 4 — production-ready persistence foundations (IMPLEMENTATION VERIFIED; DOCUMENTATION/GIT CLOSURE PENDING)
+### Sprint 4 — production-ready persistence foundations (IMPLEMENTATION VERIFIED; DOCUMENTATION/GIT CLOSURE COMPLETED)
 
 1. **Flyway:** Added `spring-boot-starter-flyway` and `flyway-database-postgresql` dependencies; `src/main/resources/db/migration/V1__initial_schema.sql` reproduces the Sprint 1–3 PostgreSQL schema (`departments`, `employees`, identity PKs, employee email unique constraint, employee department FK). Existing `nexus` was baselined at V1 (`type=BASELINE`) without executing V1 against populated tables. Separate empty `nexus_flyway_test` successfully executed V1 (`type=SQL`) and Hibernate schema validation succeeded. `spring.jpa.hibernate.ddl-auto=validate` for dev/prod. `spring.flyway.baseline-on-migrate=false` after initial baseline (confirm file value in final review). A backup of `nexus` was reported; restoration was not tested.
 2. **Automated test isolation:** Added `src/test/resources/application-test.properties` for in-memory H2 with test-only `ddl-auto=create-drop`, Flyway disabled for H2, and `@ActiveProfiles("test")` on application-context test. The complete Maven suite succeeded without relying on local PostgreSQL credentials when run as instructed. PostgreSQL remains the production-like migration target; H2 does not verify PostgreSQL-specific behavior.
@@ -2108,7 +2108,7 @@ Department entity/repository/DTO/service/controller CRUD; `Employee.department` 
 
 # Sprint 5 checkpoint — Employee Lifecycle (2026-10-18)
 
-> **Status:** Implementation, Postman tests, automated tests, and Flyway V2 migration on both scratch and original development PostgreSQL databases verified. Documentation integration and Git closure pending. This section supersedes earlier references that described V2 as only a future proposal.
+> **Status:** Implementation, Postman tests, automated tests, and Flyway V2 migration on both scratch and original development PostgreSQL databases verified. Documentation integration and Git closure completed. This section supersedes earlier references that described V2 as only a future proposal.
 
 ## Code and API
 

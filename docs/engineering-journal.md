@@ -35,7 +35,7 @@ I also understood that the JVM executes bytecode, not Java source code or machin
 - Learned PK/FK, normalization, owning side, referential integrity, service-level deletion protection, HTTP 404 vs 409.
 - Verified 21 tests and Maven build; Git feature integrated into `develop` and Sprint 3 documentation corrected in follow-up.
 
-## Sprint 4 — Persistence Foundations (implementation verified 2026-10-16; Git closure pending)
+## Sprint 4 — Persistence Foundations (implementation verified 2026-10-16; Git closure completed)
 
 ### Flyway and schema versioning
 
@@ -74,7 +74,7 @@ I also understood that the JVM executes bytecode, not Java source code or machin
 - Save updated project context, journal, and `docs/sprint-notes/sprint-4.md` **before Git staging and commit**.
 - Deferred: PostgreSQL-specific integration tests, race-condition coverage, DB-level case-insensitive department uniqueness, standardized API errors, and actual V2 schema evolution.
 
-## Sprint 5 — Employee Lifecycle and Business Rules (implementation and database verification completed 2026-10-18; Git closure pending)
+## Sprint 5 — Employee Lifecycle and Business Rules (implementation and database verification completed 2026-10-18; Git closure completed)
 
 - Added optional `joiningDate` (`LocalDate`) and `employmentStatus` (`ACTIVE`, `RESIGNED`, `TERMINATED`). New employees default to ACTIVE; historical employees were backfilled to ACTIVE while retaining NULL joining dates.
 - Added Flyway `V2__employee_lifecycle.sql` using a data-preserving sequence: add columns, backfill, then apply default, NOT NULL, and CHECK constraint. Tested V2 on `nexus_flyway_test` before migrating original `nexus`.
