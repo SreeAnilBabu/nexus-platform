@@ -86,3 +86,14 @@ I also understood that the JVM executes bytecode, not Java source code or machin
 - Verified backup of original `nexus` using `pg_dump` custom archive and a separate `pg_restore` into `nexus_backup_verify` (9 employees, 1 department, Flyway V1 baseline). Original `nexus` successfully migrated to V2; post-migration counts: 9 employees, all ACTIVE, all joining dates NULL, 1 department.
 - Final `mvn clean verify`: **37 tests, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS**; executable JAR built.
 - Sprint 5 documentation and Git integration are the remaining closure tasks. Keep backups out of Git.
+
+
+## Sprint 6 — Project Management Foundation (implementation verified 2026-12-16; Git closure pending)
+
+- Introduced Project domain, required employee owner, V3 schema, case-insensitive unique key index, date/status constraints and owner index. Verified V3 only on scratch PostgreSQL; original database migration not confirmed.
+- Implemented POST/GET/PUT and lifecycle PATCH. Separated information updates from lifecycle rules; terminal states and same-state requests rejected. ACTIVE owner required for creation/update/activation; retained historical projects after resignation.
+- Practiced Java records, switch expressions, LocalDate, derived repository queries, stream mapping, transactional dirty checking and lazy associations. Existing JavaBean DTOs retained.
+- Lifecycle service tests initially omitted: 64 tests ran rather than 74. Added ten missing tests; 74 passed. Invalid enum Postman request exposed a stack trace despite correct 400 status. Added safe JSON exception handling and prescribed common error settings; two controller regression tests added. Final response behavior verified; latest source/config placement to be checked locally.
+- Final Maven clean verify: 76 tests, zero failures/errors/skips, BUILD SUCCESS, 39.124 seconds; executable JAR packaged. Final 14 Postman scenarios functionally verified; last three response bodies supplied without HTTP status lines. PostgreSQL confirmed scratch database, all five expected project/owner states and V1–V3 successful.
+- Deferred concurrency protection, PostgreSQL integration tests, security, standardized error DTO, Mockito agent, pagination/filtering and lifecycle audit logging.
+- Complete documentation and final diff review before Git staging. Next planned sprint: Task Management Foundation after verified merge.

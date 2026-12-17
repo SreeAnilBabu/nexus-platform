@@ -2142,4 +2142,19 @@ Department entity/repository/DTO/service/controller CRUD; `Employee.department` 
 - User prefers one recommended path, Postman, meaningful rather than constant quizzes, and complete documentation before Git commands.
 - Next sprint should be selected after Git closure; no premature Kafka/security/microservices expansion.
 
+
+# Sprint 6 — CURRENT AUTHORITATIVE CHECKPOINT (2026-12-16)
+
+This checkpoint supersedes older current-state and next-action statements; retain earlier sections as historical learning records.
+
+- Sprints 0–5 completed; Sprint 6 Project Management Foundation implementation and functional verification completed. Feature branch expected `feature/sprint-6-project-management`; verify locally. Documentation integration and Git closure pending.
+- Project entity: identity id, unique uppercase projectKey, name, optional description, required Employee owner (LAZY ManyToOne), ProjectStatus STRING enum, optional LocalDate startDate/endDate. V3 creates projects, owner FK/index, case-insensitive unique key index, status/date checks. Do not modify V3.
+- POST /api/projects (201 + Location), GET /api/projects/{id}, GET /api/projects, PUT /api/projects/{id}, PATCH /api/projects/{id}/status (200). PUT changes editable information, not key/status. No project DELETE endpoint. Creation/update require ACTIVE owner; date range validated. PLANNED→ACTIVE/CANCELLED, ACTIVE→COMPLETED/CANCELLED; terminal and same-state transitions rejected (409). Activation requires ACTIVE owner (400 otherwise). Existing owner resignation does not automatically change project status.
+- CreateProjectRequest and UpdateProjectRequest remain JavaBeans; ProjectResponse and UpdateProjectStatusRequest are records. Use suitable records for new DTOs, ordinary classes for entities/services/controllers. No gratuitous refactoring. Service transactions, dirty checking, DTO mapping inside transaction, exhaustive switch expression and repository derived query implemented.
+- Final API hardening: malformed JSON and unsupported enum requests return concise Bad Request response without stack trace; existing conflict response preserved. Prescribed global HttpMessageNotReadableException handler and common default error protection settings; final source/config placement still to be checked locally because reviewed ZIP predates corrections.
+- Final local Maven clean verify 2026-12-16: **76 tests, zero failures/errors/skips, BUILD SUCCESS**, 39.124 seconds, executable JAR packaged. ProjectServiceTest 24; expected ProjectControllerTest 15. Final 14 Postman scenarios verified functionally (test 9 initially exposed trace, corrected in 12–13). Final responses for 12–14 supplied as bodies, not HTTP status lines.
+- PostgreSQL current_database confirmed `nexus_flyway_test`; Flyway V1–V3 successful. Project states: NEXUS COMPLETED, LIFECYCLE-A/B CANCELLED, LIFECYCLE-C/D PLANNED. Owners 1 ACTIVE and 9 RESIGNED (D). V3 on original `nexus` not verified. Continue using run-scoped scratch URL override; backup/restore verification before original database migration.
+- Deferred: optimistic locking and owner-status concurrency, PostgreSQL Testcontainers, security, error DTO standardization, Mockito agent, project pagination/filtering and audit logging.
+- Next: integrate `docs/sprint-notes/sprint-6.md`, updated context and journal; verify source, documentation, branch and diff before Git staging. Exclude archives/backups/secrets/build output. Commit, push, merge to develop and verify only after documentation is in place. Next planned sprint after closure: Task Management Foundation (scope to be agreed). Postman preferred; one recommended learning path, comprehensive notes, documentation before Git.
+
 # END OF PERSISTENT PROJECT CONTEXT
